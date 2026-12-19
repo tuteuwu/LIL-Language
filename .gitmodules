@@ -1,0 +1,3 @@
+[submodule "forgeflags"]
+	path = forgeflags
+	url = https://github.com/tuteuwu/forgeflags.git

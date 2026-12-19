@@ -3,19 +3,17 @@
 
 #include "forgeflags/forgeFlags.h"
 #include "utils/lilFile.h"
+#include "Parser/lexer.h"
 
 
 // Flags
-FLAG f_long;
 FLAG f_verbose;
 FLAGS_LIST f_list = {0};
 
 void initFlags()
 {
-	startFlag(&f_long, 'l', "long", false, false);
 	startFlag(&f_verbose, 'v', "verbose", false, false);
 
-	addFlagToList(&f_list, &f_long);
 	addFlagToList(&f_list, &f_verbose);
 }
 
@@ -42,10 +40,16 @@ int main(int argc, char** argv)
 
     LIL_FILE flil = openLilFile(fptr);
 
-    for (int i = 0; i < flil.count; i++)
-    {
-        printf("%s", flil.line[i]);
-    }
+	int t_count;
+	struct token* tptr = tokenizeLil(&flil, &t_count);
+
+	for (int i = 0; i < t_count; i++)
+	{
+		printf("%s \n", tptr[i].value);
+	}
+	
+
+
     putchar('\n');
     
     return 0;

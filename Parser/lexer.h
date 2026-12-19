@@ -1,16 +1,7 @@
 #ifndef LEXER_H
 #define LEXER_H
 
-
-typedef enum
-{
-    UNKNOWN,
-    LOGIC_OPERATION,
-    COMPARATIVE_OPERATION,
-    FLOW_CONTROL,
-    LOGIC_VALUE,
-    NUMERIC_VALUE,
-} mnemonicType;
+#include "../utils/lilFile.h"
 
 struct token
 {
@@ -18,16 +9,10 @@ struct token
     int line;
 };
 
-struct mnemonic
-{
-    char value[32];
-    mnemonicType type;
-};
 
-mnemonic knownMnemonic[] = 
-{
-    {.value = "AND", .type = LOGIC_OPERATION},
-};
+
+
+struct token* tokenizeLil(LIL_FILE* lilptr, int* count);
 
 
 #endif
